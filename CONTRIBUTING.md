@@ -8,6 +8,7 @@ Welcome to the lobster tank! 🦞
 - **Vision:** [`VISION.md`](VISION.md)
 - **Discord:** https://discord.gg/qkhbAGHRBT
 - **X/Twitter:** [@steipete](https://x.com/steipete) / [@openclaw](https://x.com/openclaw)
+- **Code Owners:** [`.github/CODEOWNERS`](.github/CODEOWNERS) — auto-assigns reviewers by area
 
 ## Maintainers
 
@@ -43,6 +44,8 @@ Welcome to the lobster tank! 🦞
 
 - **Gustavo Madeira Santana** - Multi-agents, CLI, web UI
   - GitHub: [@gumadeiras](https://github.com/gumadeiras) · X: [@gumadeiras](https://x.com/gumadeiras)
+
+> **Note:** Maintainer areas are enforced via [`.github/CODEOWNERS`](.github/CODEOWNERS). When maintainer responsibilities change, update both this list and the CODEOWNERS file.
 
 ## How to Contribute
 
