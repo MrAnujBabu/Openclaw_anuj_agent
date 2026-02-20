@@ -43,18 +43,12 @@ export function validateTwilioSignature(
 
 /**
  * Timing-safe string comparison to prevent timing attacks.
+ * Uses SHA-256 hashing to normalize buffer lengths, eliminating
+ * length-based side channels.
  */
 function timingSafeEqual(a: string, b: string): boolean {
-  if (a.length !== b.length) {
-    // Still do comparison to maintain constant time
-    const dummy = Buffer.from(a);
-    crypto.timingSafeEqual(dummy, dummy);
-    return false;
-  }
-
-  const bufA = Buffer.from(a);
-  const bufB = Buffer.from(b);
-  return crypto.timingSafeEqual(bufA, bufB);
+  const hash = (s: string) => crypto.createHash("sha256").update(s).digest();
+  return crypto.timingSafeEqual(hash(a), hash(b));
 }
 
 /**
@@ -546,12 +540,8 @@ function getBaseUrlNoQuery(url: string): string {
 }
 
 function timingSafeEqualString(a: string, b: string): boolean {
-  if (a.length !== b.length) {
-    const dummy = Buffer.from(a);
-    crypto.timingSafeEqual(dummy, dummy);
-    return false;
-  }
-  return crypto.timingSafeEqual(Buffer.from(a), Buffer.from(b));
+  const hash = (s: string) => crypto.createHash("sha256").update(s).digest();
+  return crypto.timingSafeEqual(hash(a), hash(b));
 }
 
 function validatePlivoV2Signature(params: {
