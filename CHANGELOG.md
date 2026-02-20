@@ -12,6 +12,7 @@ Docs: https://docs.openclaw.ai
 
 ### Fixes
 
+- Telegram: honour `HTTP_PROXY`/`HTTPS_PROXY`/`ALL_PROXY` environment variables in all Telegram fetch paths (monitor, send, probe, audit) when no Telegram proxy is configured; trim whitespace from configured proxy URLs to prevent empty-string fallthrough. (#20870) Thanks @arosstale.
 - macOS/Build: default release packaging to `BUNDLE_ID=ai.openclaw.mac` in `scripts/package-mac-dist.sh`, so Sparkle feed URL is retained and auto-update no longer fails with an empty appcast feed. (#19750) thanks @loganprit.
 
 - Signal/Outbound: preserve case for Base64 group IDs during outbound target normalization so cross-context routing and policy checks no longer break when group IDs include uppercase characters. (#5578) Thanks @heyhudson.
