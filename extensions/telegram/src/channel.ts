@@ -316,7 +316,7 @@ export const telegramPlugin: ChannelPlugin<ResolvedTelegramAccount, TelegramProb
     }),
     probeAccount: async ({ account, timeoutMs }) =>
       getTelegramRuntime().channel.telegram.probeTelegram(
-        account.token,
+        account.token.trim(),
         timeoutMs,
         account.config.proxy,
       ),
@@ -341,7 +341,7 @@ export const telegramPlugin: ChannelPlugin<ResolvedTelegramAccount, TelegramProb
         };
       }
       const audit = await getTelegramRuntime().channel.telegram.auditGroupMembership({
-        token: account.token,
+        token: account.token.trim(),
         botId,
         groupIds,
         proxyUrl: account.config.proxy,
